@@ -1,12 +1,17 @@
 package com.coddingSuttle.razorpay.merchant.entity;
 
-
 import com.coddingSuttle.razorpay.common.enums.UserRole;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Table(name="app_user")
 public class AppUser {
     @Id

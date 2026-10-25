@@ -3,11 +3,18 @@ package com.coddingSuttle.razorpay.merchant.entity;
 import com.coddingSuttle.razorpay.common.enums.BusinessType;
 import com.coddingSuttle.razorpay.common.enums.MerchantStatus;
 import jakarta.persistence.*;
+import lombok.*;
+
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchant")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Merchant {
 
     @Id
@@ -25,11 +32,10 @@ public class Merchant {
 
     @Column(length =50)
     @Enumerated(EnumType.STRING)
-
-    private BusinessType businesstype;
+    private BusinessType businessType;
 
     @Column(length =100)
-    private String BusinessName;
+    private String businessName;
 
     @Column(length =200)
     private String website;
@@ -45,13 +51,13 @@ public class Merchant {
     private String panId;
 
     @Column(length = 20)
-    private String settelementBankAccount;
+    private String settlementBankAccount;
 
     @Column(length = 20)
-    private String settelementBankName;
+    private String settlementBankName;
 
     @Column(length = 100)
-    private String settelementBankAccountHolderName;
+    private String settlementBankAccountHolderName;
     
 
 

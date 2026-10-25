@@ -2,10 +2,16 @@ package com.coddingSuttle.razorpay.merchant.entity;
 
 import com.coddingSuttle.razorpay.common.enums.Environment;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Table(name="api_key")
 public class ApiKey {
     @Id
@@ -17,16 +23,23 @@ public class ApiKey {
     private Merchant merchant;
 
     @Column(length = 50,nullable = false)
-    private String apiId;
+    private String keyId;
 
 
     @Column(length = 200,nullable = false,unique = true)
     private String keySecretHash;
 
+
+    @Column(length = 200,unique = true)
+    private String PreviousKeySecretHash;
+
+
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false,length = 10)
     private Environment environment;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean enabled = true;
 
