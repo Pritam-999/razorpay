@@ -4,9 +4,7 @@ import com.coddingSuttle.razorpay.common.entity.Money;
 import com.coddingSuttle.razorpay.common.enums.Orderstatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.sql.ast.tree.expression.JsonTableColumnDefinition;
 import org.hibernate.type.SqlTypes;
-import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -22,12 +20,18 @@ public class OrderRecord {
     @Column(name = "merchant_id", nullable = false)
     private UUID merchantId;
 
+    @Column(nullable = false)
+    private String receipt; //order id(Known to merchant)
+
     @Embedded
     private Money amount;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false,length = 20)
+    @Column(length = 100)
     private Orderstatus orderStatus= Orderstatus.CREATED;
+
+    @Column(nullable = false)
+    private Integer attempts=0;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")

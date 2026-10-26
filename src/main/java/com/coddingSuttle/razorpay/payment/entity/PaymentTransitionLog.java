@@ -5,8 +5,6 @@ import com.coddingSuttle.razorpay.common.enums.PaymentEvent;
 import com.coddingSuttle.razorpay.common.enums.PaymentStatus;
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
