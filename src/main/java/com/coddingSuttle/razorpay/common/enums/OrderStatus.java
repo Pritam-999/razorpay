@@ -1,6 +1,6 @@
 package com.coddingSuttle.razorpay.common.enums;
 
-public enum Orderstatus {
+public enum OrderStatus {
     CREATED,
     ATTEMPTED,
     CANCELED,

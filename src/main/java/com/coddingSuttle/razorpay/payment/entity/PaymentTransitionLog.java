@@ -4,11 +4,17 @@ import com.coddingSuttle.razorpay.common.enums.PaymentActor;
 import com.coddingSuttle.razorpay.common.enums.PaymentEvent;
 import com.coddingSuttle.razorpay.common.enums.PaymentStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "payment_transition_log")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class PaymentTransitionLog {
 
     @Id
